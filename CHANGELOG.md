@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Settings › Permissions lists Screen Recording, with a button that asks macOS and a link to its
+  Privacy & Security pane for extensions that record the screen.
 - Stable Homebrew cask `larchcast` is available from the `larchcast/larchcast` tap; Homebrew 6 and
   later require `brew trust larchcast/larchcast` after tapping. A `larchcast@beta` cask follows the
   first beta release.

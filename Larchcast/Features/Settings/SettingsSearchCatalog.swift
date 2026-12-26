@@ -727,7 +727,10 @@ enum SettingsSearchCatalog {
             keywords: ["events", "privacy", "grant", "eventkit"]),
         .init(
             .permissionsMicrophone, "Microphone",
-            keywords: ["dictation", "recording", "privacy", "grant"])
+            keywords: ["dictation", "recording", "privacy", "grant"]),
+        .init(
+            .permissionsScreenRecording, "Screen Recording",
+            keywords: ["capture", "screenshot", "extensions", "plugins", "privacy", "grant"])
     ]
 
     private static let imports: [SettingsSearchEntry] = [

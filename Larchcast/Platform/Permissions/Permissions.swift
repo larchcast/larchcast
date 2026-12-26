@@ -1,5 +1,6 @@
 import AVFoundation
 import AppKit
+import CoreGraphics
 import EventKit
 import IOKit.hidsystem
 // `@preconcurrency` downgrades AX diagnostics: the option key is a constant C global.
@@ -144,6 +145,27 @@ enum Permissions {
     @MainActor
     static func openFullDiskAccessSettings() {
         NSWorkspace.shared.open(PrivacySettings.current.diskAccessURL)
+    }
+
+    static func hasScreenRecordingAccess() -> Bool {
+        CGPreflightScreenCaptureAccess()
+    }
+
+    /// Prompts once; a denied app only reaches the grant through System Settings.
+    @discardableResult
+    static func requestScreenRecordingAccess() -> Bool {
+        CGRequestScreenCaptureAccess()
+    }
+
+    @MainActor
+    static func openScreenRecordingSettings() {
+        guard
+            let url = URL(
+                string:
+                    "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"
+            )
+        else { return }
+        NSWorkspace.shared.open(url)
     }
 
     static func calendarAccess() -> CalendarAccess {
