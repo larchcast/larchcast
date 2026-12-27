@@ -187,7 +187,7 @@ struct PermissionsSettingsView: View {
                             .help("Opens Privacy & Security › Screen Recording.")
                         } else {
                             Button("Grant Access…") {
-                                _ = Permissions.requestScreenRecordingAccess()
+                                screenRecording = Permissions.requestScreenRecordingAccess()
                             }
                             .help("Asks macOS for screen recording access.")
                             Button("Open…") {
