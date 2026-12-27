@@ -9,6 +9,7 @@ struct PermissionsSettingsView: View {
     @State private var fullDiskAccess = Permissions.hasFullDiskAccess()
     @State private var calendarAccess = Permissions.calendarAccess()
     @State private var microphoneAccess = Permissions.microphoneAccess()
+    @State private var screenRecording = Permissions.hasScreenRecordingAccess()
     private let refreshTimer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
@@ -164,6 +165,52 @@ struct PermissionsSettingsView: View {
             } header: {
                 SettingsSectionHeader(.permissionsMicrophone)
             }
+
+            Section {
+                LabeledContent {
+                    HStack(spacing: Theme.Spacing.lg) {
+                        HStack(spacing: Theme.Spacing.xs) {
+                            Image(
+                                systemName: screenRecording
+                                    ? "checkmark.circle.fill" : "exclamationmark.triangle.fill"
+                            )
+                            .accessibilityHidden(true)
+                            Text(
+                                screenRecording
+                                    ? String(localized: "Granted") : String(localized: "Not granted"))
+                        }
+                        .foregroundStyle(screenRecording ? Color.green : .orange)
+                        if screenRecording {
+                            Button("Open…") {
+                                Permissions.openScreenRecordingSettings()
+                            }
+                            .help("Opens Privacy & Security › Screen Recording.")
+                        } else {
+                            Button("Grant Access…") {
+                                screenRecording = Permissions.requestScreenRecordingAccess()
+                            }
+                            .help("Asks macOS for screen recording access.")
+                            Button("Open…") {
+                                Permissions.openScreenRecordingSettings()
+                            }
+                            .help("Opens Privacy & Security › Screen Recording.")
+                        }
+                    }
+                } label: {
+                    HStack(spacing: Theme.Spacing.lg) {
+                        SettingsSymbolTile(
+                            symbol: "record.circle", tint: SettingsTab.permissions.tint,
+                            scale: .feature)
+                        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                            SettingsRowTitle(.permissionsScreenRecording, "Screen Recording")
+                            Text("Allows extensions to record the screen.")
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            } header: {
+                SettingsSectionHeader(.permissionsScreenRecording)
+            }
         }
         .formStyle(.grouped)
         .settingsScrollTarget(.permissions)
@@ -209,5 +256,7 @@ struct PermissionsSettingsView: View {
         if calendar != calendarAccess { calendarAccess = calendar }
         let microphone = Permissions.microphoneAccess()
         if microphone != microphoneAccess { microphoneAccess = microphone }
+        let recording = Permissions.hasScreenRecordingAccess()
+        if recording != screenRecording { screenRecording = recording }
     }
 }

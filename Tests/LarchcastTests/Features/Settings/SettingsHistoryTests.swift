@@ -50,6 +50,14 @@ extension SettingsSuite {
             #expect(targets.contains(.section(.fileSearchFullDiskAccess)))
         }
 
+        @Test func screenRecordingSearchFindsPermissionRow() throws {
+            let entry = try #require(SettingsSearchCatalog.results(for: "Screen Recording").first)
+            let anchor = SettingsAnchor.permissionsScreenRecording
+            #expect(entry.target == .row(anchor, anchor.title))
+            #expect(entry.title == anchor.title)
+            #expect(entry.breadcrumb == "Permissions › \(anchor.title)")
+        }
+
         @Test func onlyConfirmedControlOfAllAppsShowsGranted() {
             typealias Access = Permissions.AppControlAccess
             let denied = Access(trusted: false) {
